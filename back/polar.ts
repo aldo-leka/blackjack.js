@@ -1,7 +1,7 @@
-import { Polar } from "@polar-sh/sdk";
+import { createPolarCore } from "@polar-sh/sdk/2026-10";
 import config from "./config/config";
 
-export const polarClient = new Polar({
+export const polarClient = createPolarCore({
     accessToken: config.polarAccessToken,
-    server: "production", // sandbox
+    environment: "production", // sandbox
 });
