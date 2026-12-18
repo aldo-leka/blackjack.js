@@ -64,11 +64,16 @@ export const auth = betterAuth({
                     secret: config.polarWebhookSecret,
                     onOrderPaid: async (payload) => {
                         const order = payload.data;
-                        const userId = order.customer?.externalId;
-                        const productId = order.productId;
+                        const userId = order.customer?.external_id;
+                        const productId = order.product_id;
 
                         if (!userId) {
                             logError("No external_id in order payload customer:", order.customer);
+                            return;
+                        }
+
+                        if (!productId) {
+                            logError("No product_id in order payload:", order);
                             return;
                         }
 
